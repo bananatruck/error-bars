@@ -123,11 +123,13 @@ export function Histogram({ mc, linear, disagree, animate = true }: Props): Reac
           <span>{Number(hi.toPrecision(4))}</span>
         </span>
         <span className="h-legend">
-          <span className="key key-bar" aria-hidden="true" /> simulated results
+          <span className="legend-item">
+            <span className="key key-bar" aria-hidden="true" /> simulated results
+          </span>
           {curve ? (
-            <>
+            <span className="legend-item">
               <span className="key key-curve" aria-hidden="true" /> what the derivative method assumes
-            </>
+            </span>
           ) : null}
         </span>
         {outside > 0 ? <span className="h-note">{outside.toLocaleString('en-US')} results fall outside the plotted range.</span> : null}

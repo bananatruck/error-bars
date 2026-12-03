@@ -666,6 +666,12 @@ a {
   gap: 6px 10px;
 }
 
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
 .key {
   display: inline-block;
   width: 14px;
@@ -681,7 +687,6 @@ a {
 .key-curve {
   height: 2px;
   background: var(--ink);
-  margin-left: 8px;
 }
 
 .is-disagree .key-curve {
