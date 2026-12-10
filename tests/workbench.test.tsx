@@ -17,6 +17,13 @@ describe('the calculator', () => {
     expect(screen.getByText('Worked example from a lab handout')).toBeInTheDocument()
     expect(screen.getByRole('link', { name: /Bucknell University/ })).toHaveAttribute('href', expect.stringContaining('bucknell.edu'))
     expect(screen.getByText('The two agree.')).toBeInTheDocument()
+    // Rounding, draws and seed are settings, not new numbers: the example, its source and its published answer stay.
+    await user.selectOptions(screen.getByLabelText('Significant figures'), '2')
+    await user.selectOptions(screen.getByLabelText('Draws'), '10000')
+    expect(screen.getByText('Worked example from a lab handout')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Bucknell Appendix A: pendulum' })).toHaveAttribute('aria-pressed', 'true')
+    expect(screen.getByText(/Its published answer:/)).toBeInTheDocument()
+    expect(screen.queryByText('Your own numbers')).not.toBeInTheDocument()
   })
 
   it('adds a row for a new quantity and says the numbers are now the student\'s own', async () => {
