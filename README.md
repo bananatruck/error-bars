@@ -5,7 +5,7 @@ You type a formula and your measurements with their uncertainties.
 Error Bars writes out every partial-derivative term, adds them in quadrature, rounds the result to one or two significant figures, and runs a seeded Monte Carlo simulation of the same calculation in your browser.
 The two answers sit side by side, and a stated rule says when they disagree because the formula is not close enough to a straight line over your uncertainties.
 
-Live site (once the Pages workflow has run on `main`): https://bananatruck.github.io/error-bars/
+Live site: https://bananatruck.github.io/error-bars/
 
 Built for [STEM For Tomorrow](https://stem-for-tomorrow.devpost.com/), track Mathematics and Physics.
 

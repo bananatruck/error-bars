@@ -46,6 +46,12 @@ export function Workbench({ initial = 'pendulum-1' }: { initial?: string }): Rea
     setExampleId(undefined)
     setCopied('idle')
   }
+  // Rounding, draws and seed change how the answer is computed and shown, not the numbers,
+  // so a loaded example stays loaded, with its source and published answer.
+  const setting = (patch: Partial<Pick<CalcState, 'figures' | 'draws' | 'seed'>>): void => {
+    setState((s) => ({ ...s, ...patch }))
+    setCopied('idle')
+  }
   const setFormula = (formula: string): void => {
     const names = namesIn(formula)
     setState((s) => ({ ...s, formula, inputs: names ? rowsFor(names, s.inputs) : s.inputs }))
@@ -179,7 +185,7 @@ export function Workbench({ initial = 'pendulum-1' }: { initial?: string }): Rea
             </label>
             <label className="field">
               <span className="field-label">Significant figures</span>
-              <select className="input" value={String(state.figures)} onChange={(e) => edit({ figures: (e.target.value === 'auto' ? 'auto' : Number(e.target.value)) as Figures })}>
+              <select className="input" value={String(state.figures)} onChange={(e) => setting({ figures: (e.target.value === 'auto' ? 'auto' : Number(e.target.value)) as Figures })}>
                 <option value="auto">2 if it starts with 1, else 1</option>
                 <option value="1">Always 1</option>
                 <option value="2">Always 2</option>
@@ -187,7 +193,7 @@ export function Workbench({ initial = 'pendulum-1' }: { initial?: string }): Rea
             </label>
             <label className="field">
               <span className="field-label">Draws</span>
-              <select className="input" value={state.draws} onChange={(e) => edit({ draws: Number(e.target.value) })}>
+              <select className="input" value={state.draws} onChange={(e) => setting({ draws: Number(e.target.value) })}>
                 <option value={10_000}>10,000</option>
                 <option value={100_000}>100,000</option>
                 <option value={1_000_000}>1,000,000</option>
@@ -201,7 +207,7 @@ export function Workbench({ initial = 'pendulum-1' }: { initial?: string }): Rea
                 value={state.seed}
                 onChange={(e) => {
                   const n = Number(e.target.value.replace(/\D/g, '').slice(0, 10))
-                  edit({ seed: Number.isFinite(n) ? n >>> 0 : DEFAULT_SEED })
+                  setting({ seed: Number.isFinite(n) ? n >>> 0 : DEFAULT_SEED })
                 }}
               />
             </label>
