@@ -1,5 +1,8 @@
 # Error Bars - video storyboard
 
+This is the plan written before the site went live.
+The published video, https://youtu.be/n2qRctsvb80 , follows a later version of it: designed cards instead of generated stills, the settings chosen before the Bucknell example, a panel that runs the test suite, and a narration voice made with ElevenLabs text to speech.
+
 Target length about 2 minutes 15 seconds (the hackathon asks for 2 to 5 minutes), at most 300 spoken words.
 Product panels are screen recordings of the production build at 1440 by 900 with the system set to normal motion; every screen state named below is reachable from the live site.
 Human panels are stills to generate; they show a scenario, and panel 1 says so on screen.
