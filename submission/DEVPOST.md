@@ -77,8 +77,9 @@ Every figure below can be re-run with the command named.
 ## Demonstration
 
 - Live site: https://bananatruck.github.io/error-bars/
-- Screenshots: the hero with the two pendulums, the calculator on the Bucknell example, and the warning on the hand-timed pendulum (attached to the Devpost entry).
-- Demo video: see `submission/VIDEO_SCRIPT.md` for the storyboard.
+- Screenshots (attached to the Devpost entry): the live hero, the Bucknell example matching the handout, the working term by term, the warning on the hand-timed pendulum with its histogram, the test run, and the limits.
+- Demo video (2 minutes 23 seconds, narrated, captioned): https://youtu.be/n2qRctsvb80
+  Maya is made up; everything else on screen was recorded on the live site or run from the repository.
 
 ## Challenges we ran into
 
@@ -121,7 +122,7 @@ The derivative method fails in ordinary lab situations, not only in contrived on
 - **Open-source libraries:** React and React DOM (MIT) at runtime; fonts Space Grotesk, DM Sans and JetBrains Mono (SIL Open Font License), self-hosted. Development tools: Vite, Vitest, TypeScript, ESLint, Testing Library, jsdom, fast-check and playwright-core (MIT or Apache-2.0). Full list with versions in the README.
 - **Algorithms from the literature:** xoshiro128** and splitmix32 (Blackman and Vigna), the Box-Muller transform.
 - **APIs:** none.
-- **AI tools:** the code and documentation were written by AI coding agents directed by the author. The product itself uses no AI model.
+- **AI tools:** the code and documentation were written by AI coding agents directed by the author. The demo video's narration is a synthetic voice made with ElevenLabs text to speech. The product itself uses no AI model.
 
 ## Built with
 
