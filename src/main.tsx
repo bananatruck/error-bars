@@ -1,16 +1,13 @@
-import { StrictMode } from 'react'
+import { StrictMode, type ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
-import '@fontsource/space-grotesk/500.css'
-import '@fontsource/space-grotesk/600.css'
-import '@fontsource/dm-sans/400.css'
-import '@fontsource/dm-sans/400-italic.css'
-import '@fontsource/dm-sans/500.css'
-import '@fontsource/jetbrains-mono/400.css'
+import './fonts.ts'
 import './styles.css'
-import { App } from './App.tsx'
+import { HeroDemo } from './ui/HeroDemo.tsx'
+import { Workbench } from './ui/Workbench.tsx'
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-)
+// The page's words are in index.html; only the two live parts are drawn here.
+function mount(id: string, node: ReactNode): void {
+  createRoot(document.getElementById(id)!).render(<StrictMode>{node}</StrictMode>)
+}
+mount('hero-demo', <HeroDemo />)
+mount('calculator', <Workbench />)

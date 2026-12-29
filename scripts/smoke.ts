@@ -1,10 +1,10 @@
-// Browser smoke test of the production build at 1440 and 390 pixels wide.
+// Browser smoke test of the production build at 1440, 390 and 360 pixels wide.
 // Usage: pnpm build && pnpm smoke   (CHROMIUM_PATH may point at any Chromium or Chrome binary)
 // Screenshots go to .cache/smoke/ (or SMOKE_OUT).
 
 import { mkdirSync } from 'node:fs'
 import { join } from 'node:path'
-import { chromium, type Page } from 'playwright-core'
+import { chromium, type Browser, type Page } from 'playwright-core'
 import { chromiumPath, serveDist } from './serve.ts'
 
 const outDir = process.env.SMOKE_OUT ?? join(import.meta.dirname, '..', '.cache', 'smoke')
@@ -30,21 +30,17 @@ async function scenario(page: Page, url: string, width: number): Promise<void> {
   await page.goto(url)
   await page.locator('h1').waitFor()
   check((await page.locator('h1').innerText()).includes('error bars you can defend'), `${width}px: the hero headline is shown`)
+  await page.locator('.hero .bars').waitFor()
   check(await page.locator('.hero .badge-sample').isVisible(), `${width}px: the hero product is labelled as sample data`)
   await shot(page, `hero-${width}`)
 
-  // The hero walkthrough can be paused, and the one-swing pendulum shows the disagreement.
-  // Under reduced motion (this context) the walkthrough starts paused; the pill toggles it.
-  check((await page.locator('.hero .pill').innerText()) === 'Play the walkthrough', `${width}px: under reduced motion the walkthrough starts paused`)
-  await page.locator('.hero .pill').click()
-  check((await page.locator('.hero .pill').innerText()) === 'Pause the walkthrough', `${width}px: the pill starts the walkthrough`)
-  await page.locator('.hero .pill').click()
-  await page.locator('.hero .chip', { hasText: 'One swing timed' }).click()
+  // The hero's slider, by keyboard: a hand-timed swing disagrees, a well-timed one agrees.
   await page.locator('.hero .verdict-head', { hasText: 'These two disagree.' }).waitFor()
-  check(true, `${width}px: the hero shows the disagreement for the one-swing pendulum`)
-  await page.locator('.hero .chip', { hasText: '20 swings timed' }).click()
+  check(true, `${width}px: the hero opens on a period timed by hand, where the two answers disagree`)
+  await page.locator('.hero input[type="range"]').focus()
+  await page.keyboard.press('Home')
   await page.locator('.hero .verdict-head', { hasText: 'The two agree.' }).waitFor()
-  check(true, `${width}px: the hero shows agreement for the 20-swing pendulum`)
+  check((await page.locator('.hero output').innerText()) === 'T = 1.97 ± 0.01 s', `${width}px: with the period timed well the two agree`)
 
   // The calculator: keyboard to an example, check the numbers.
   const app = page.locator('#app')
@@ -91,17 +87,41 @@ async function scenario(page: Page, url: string, width: number): Promise<void> {
   check(errors.length === 0, `${width}px: no page errors (${errors.join(' | ')})`)
 }
 
+/** Holds the privacy page to what the site does: one host, nothing stored, and a calculator that works offline once loaded. */
+async function privacyScenario(browser: Browser, url: string): Promise<void> {
+  const context = await browser.newContext()
+  const hosts = new Set<string>()
+  context.on('request', (r) => {
+    if (r.url().startsWith('http')) hosts.add(new URL(r.url()).host)
+  })
+  const page = await context.newPage()
+  await page.goto(`${url}privacy/`)
+  check((await page.locator('main').innerText()).includes('This site sets no cookies'), 'privacy: the page states what is stored')
+  await page.goto(url, { waitUntil: 'networkidle' })
+  await context.setOffline(true)
+  await page.locator('#app .chip', { hasText: 'Bucknell' }).click()
+  await page.locator('#app select').first().selectOption('2')
+  check((await page.locator('#app .answer-value').first().innerText()).replace(/\s+/g, ' ').includes('9.77 ± 0.22'), 'privacy: the calculator works with the network off once the page has loaded')
+  await context.setOffline(false)
+  const stored = await page.evaluate(async () => [document.cookie, ...Object.keys(localStorage), ...Object.keys(sessionStorage), ...(await indexedDB.databases()).map((d) => d.name ?? ''), ...(await caches.keys())].filter((x) => x !== ''))
+  check(stored.length === 0 && (await context.cookies()).length === 0, `privacy: no cookie and nothing in browser storage (${stored.join(', ')})`)
+  check([...hosts].join() === new URL(url).host, `privacy: no other host is contacted (${[...hosts].join(', ')})`)
+  await context.close()
+}
+
 const { server, url } = await serveDist()
 const browser = await chromium.launch({ executablePath: chromiumPath() })
 try {
   for (const [width, height] of [
     [1440, 900],
     [390, 844],
+    [360, 740],
   ] as const) {
     const context = await browser.newContext({ viewport: { width, height }, reducedMotion: 'reduce' })
     await scenario(await context.newPage(), url, width)
     await context.close()
   }
+  await privacyScenario(browser, url)
   console.log(`${passed} smoke checks passed`)
 } finally {
   await browser.close()

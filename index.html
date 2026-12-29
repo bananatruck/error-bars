@@ -3,13 +3,153 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Propagate the uncertainty of any lab formula, see every term written out, and check it against a seeded Monte Carlo simulation in your browser." />
-    <meta name="theme-color" content="#efebe4" />
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%235b7cfa'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='%23151413' font-family='sans-serif'%3E%C2%B1%3C/text%3E%3C/svg%3E" />
-    <title>Error Bars: uncertainty propagation you can check</title>
+    <title>Error propagation calculator with steps: Error Bars</title>
+    <meta name="description" content="Free uncertainty propagation calculator for physics labs. Shows every partial derivative, rounds the result, and checks it with a Monte Carlo simulation." />
+    <link rel="canonical" href="https://bananatruck.github.io/error-bars/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Error Bars" />
+    <meta property="og:title" content="Error propagation calculator with steps: Error Bars" />
+    <meta property="og:description" content="Free uncertainty propagation calculator for physics labs. Shows every partial derivative, rounds the result, and checks it with a Monte Carlo simulation." />
+    <meta property="og:url" content="https://bananatruck.github.io/error-bars/" />
+    <meta property="og:image" content="https://bananatruck.github.io/error-bars/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Two error bars for g, one from derivatives and one from a simulation, that do not match" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Cpath fill='%23fff' stroke='%238fcdd3' d='M.5.5h25v25H.5z'/%3E%3Cpath stroke='%23b0124f' stroke-width='2.600' fill='none' d='M13 4v18M8 4h10M8 22h10'/%3E%3Ccircle cx='13' cy='13' r='3.600' fill='%23b0124f'/%3E%3C/svg%3E" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Error Bars",
+        "url": "https://bananatruck.github.io/error-bars/",
+        "description": "Propagates the uncertainty of a lab formula with the working shown, and checks the answer with a Monte Carlo simulation.",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Any, in a web browser",
+        "browserRequirements": "Requires JavaScript",
+        "isAccessibleForFree": true,
+        "license": "https://github.com/bananatruck/error-bars/blob/main/LICENSE",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "author": { "@type": "Person", "name": "Keshav Jindal", "url": "https://github.com/bananatruck" }
+      }
+    </script>
   </head>
   <body>
-    <div id="root"></div>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header wrap">
+      <a class="wordmark" href="./"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path fill="#fff" stroke="#8fcdd3" d="M.5.5h25v25H.5zM9 .5v25M17.500.5v25M.5 9h25M.5 17.500h25"/><path stroke="#b0124f" stroke-width="2.400" fill="none" d="M13 4v18M8.500 4h9M8.500 22h9"/><circle cx="13" cy="13" r="3.400" fill="#b0124f"/></svg>Error Bars</a>
+      <nav class="nav" aria-label="Sections">
+        <a href="#how">How it works</a>
+        <a href="#proof">Checked answers</a>
+        <a href="#limits">Limits</a>
+        <a href="https://github.com/bananatruck/error-bars">Source</a>
+      </nav>
+      <a class="button button-small" href="#app">Open the calculator</a>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="top" aria-labelledby="hero-title">
+        <div class="wrap hero-in">
+          <div class="hero-text">
+            <h1 id="hero-title">Hand in error bars you can defend</h1>
+            <p>Type your lab formula and your measurements. Error Bars writes out every term of the uncertainty, rounds the answer, and checks it against 100,000 simulated experiments.</p>
+            <a class="button" href="#app">Open the calculator</a>
+          </div>
+          <div class="hero-demo" id="hero-demo"><p class="demo-wait">Working out the sample pendulum.</p></div>
+        </div>
+      </section>
+
+      <section class="section wrap" id="how" aria-labelledby="how-title">
+        <h2 id="how-title">Two ways to the same answer</h2>
+        <div class="ways">
+          <div class="way way-derivative">
+            <h3>By derivatives</h3>
+            <p>What your lab handout teaches. Each partial derivative times its uncertainty, squared, added, and square rooted. It assumes the formula is nearly a straight line across your uncertainties.</p>
+          </div>
+          <div class="way way-simulation">
+            <h3>By simulation</h3>
+            <p>Every input is drawn 100,000 times from a normal distribution and put through the formula. No straight line needed. The same seed always gives the same numbers.</p>
+          </div>
+        </div>
+        <p class="ways-end">When the two agree, hand in the short one. When they do not, the page names which of its five checks failed, so you know why.</p>
+      </section>
+
+      <section class="section wrap" id="proof" aria-labelledby="proof-title">
+        <h2 id="proof-title">Checked against real lab handouts</h2>
+        <p class="lead">The tests reproduce 5 published answers from 3 university lab handouts.</p>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Published answers">
+          <table class="handouts">
+            <thead><tr><th scope="col">Worked example</th><th scope="col">The handout's answer</th><th scope="col">Error Bars</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Bucknell PHYS 211, a pendulum</th><td>g = 9.77 m/s², Δg = 0.22 m/s²</td><td>9.77 ± 0.22</td></tr>
+              <tr><th scope="row">UBC Okanagan PHYS 231, a falling object</th><td>Δg = 19.8 cm/s², g = 10.0 ± 0.2 m/s²</td><td>1003 ± 20 cm/s²</td></tr>
+              <tr><th scope="row">Rochester tutorial, A² with A = 10 ± 1</th><td>100 ± 20</td><td>100 ± 20</td></tr>
+              <tr><th scope="row">Rochester tutorial, a sum</th><td>106 ± 5</td><td>106 ± 5</td></tr>
+              <tr><th scope="row">Rochester tutorial, a product</th><td>600 ± 40</td><td>600 ± 40</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section wrap mistakes" aria-labelledby="mistakes-title">
+        <h2 id="mistakes-title">Marks people lose</h2>
+        <div>
+          <h3>A dropped factor</h3>
+          <p>In g = 4π²L/T² the period is squared, so its term carries a 2. Leave it out and Bucknell's pendulum comes to 9.765591 ± 0.1420. Done properly it is 9.77 ± 0.22, with the period giving 79% of the variance.</p>
+        </div>
+        <div>
+          <h3>A square counted as two measurements</h3>
+          <p>Treat (10 ± 1)² as two independent factors and you get 100 ± 14, which is too small. Error Bars differentiates the formula, so A × A and A² both give 100 ± 20.</p>
+        </div>
+        <div>
+          <h3>A shortcut used too far</h3>
+          <p>Time one swing by hand and the derivative method says 10 ± 3 m/s², while the simulation says 11 ± 4. Its spread is 25% wider and lopsided. The page warns you.</p>
+        </div>
+      </section>
+
+      <section class="app-section" id="app" aria-labelledby="app-title">
+        <div class="wrap">
+          <h2 id="app-title">The calculator</h2>
+          <p class="lead">Pick an example or type your own. Everything is computed in this page as you type.</p>
+          <div id="calculator"><p class="demo-wait">Loading the calculator.</p></div>
+        </div>
+      </section>
+
+      <section class="section wrap" id="limits" aria-labelledby="limits-title">
+        <h2 id="limits-title">What it does not do</h2>
+        <ul class="limits">
+          <li>Inputs are treated as independent. Correlated inputs are not supported.</li>
+          <li>The simulation draws from normal distributions only.</li>
+          <li>Units are labels. Error Bars never checks or converts them.</li>
+          <li>It does not decide how big your measurement uncertainties are. That part of the lab is still yours.</li>
+        </ul>
+      </section>
+
+      <section class="section wrap faq" aria-labelledby="faq-title">
+        <h2 id="faq-title">Questions</h2>
+        <div><h3>How do I propagate uncertainty through a formula?</h3><p>For each measured quantity, multiply the partial derivative of the formula by that quantity's uncertainty. Square the results, add them, and take the square root. This works when the uncertainties are independent and small.</p></div>
+        <div><h3>How many significant figures should I give?</h3><p>Most handouts ask for one or two in the uncertainty, and the value to the same decimal place. The default here is two when the uncertainty starts with a 1, otherwise one. You can fix it at one or two.</p></div>
+        <div><h3>Is an AI model doing the maths?</h3><p>No. It is arithmetic in your browser, and nothing you type is sent anywhere. The site itself was built for STEM For Tomorrow 2026 by AI coding agents directed by the author.</p></div>
+      </section>
+
+      <section class="cta">
+        <div class="wrap cta-in">
+          <h2>Check your next lab before you hand it in</h2>
+          <a class="button button-ink" href="#app">Open the calculator</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer wrap">
+      <a class="wordmark" href="./"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path fill="#fff" stroke="#8fcdd3" d="M.5.5h25v25H.5zM9 .5v25M17.500.5v25M.5 9h25M.5 17.500h25"/><path stroke="#b0124f" stroke-width="2.400" fill="none" d="M13 4v18M8.500 4h9M8.500 22h9"/><circle cx="13" cy="13" r="3.400" fill="#b0124f"/></svg>Error Bars</a>
+      <ul>
+        <li><a href="https://github.com/bananatruck/error-bars">Source code</a></li>
+        <li><a href="https://github.com/bananatruck/error-bars#how-it-was-made">How it was made</a></li>
+        <li><a href="privacy/">Privacy</a></li>
+        <li><a href="https://github.com/bananatruck/error-bars/blob/main/LICENSE">MIT licence</a></li>
+        <li><a href="https://github.com/bananatruck/error-bars/blob/main/THIRD_PARTY_NOTICES.md">Third-party notices</a></li>
+      </ul>
+    </footer>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

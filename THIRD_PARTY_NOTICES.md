@@ -5,9 +5,8 @@ Error Bars ships the following third-party software and fonts in its built site.
 | Component | Version | Licence | Where it is used |
 |---|---|---|---|
 | react, react-dom | 19.3.1 | MIT, Copyright (c) Meta Platforms, Inc. and affiliates | The user interface |
-| Space Grotesk, via @fontsource/space-grotesk | 5.3.0 | SIL Open Font License 1.1, Copyright the Space Grotesk Project Authors | Headlines and the result numbers |
-| DM Sans, via @fontsource/dm-sans | 5.3.0 | SIL Open Font License 1.1, Copyright the DM Sans Project Authors | Body text and maths |
-| JetBrains Mono, via @fontsource/jetbrains-mono | 5.3.0 | SIL Open Font License 1.1, Copyright the JetBrains Mono Project Authors | Typed formulas and measurement values |
+| STIX Two Text, via @fontsource-variable/stix-two-text | 6.0.1 | SIL Open Font License 1.1, Copyright the STIX Fonts Project Authors | Headings, results and maths |
+| Albert Sans, via @fontsource-variable/albert-sans | 6.0.0 | SIL Open Font License 1.1, Copyright the Albert Sans Project Authors | Everything else |
 
 The fonts are self-hosted from the npm packages above; no font or script is loaded from a third-party server.
 The full licence texts are in each package under `node_modules/` after `pnpm install`, and at https://openfontlicense.org for the fonts.

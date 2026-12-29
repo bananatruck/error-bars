@@ -1,14 +1,14 @@
-// Every number the landing page states is computed here and looked up on the rendered page,
+// Every number the landing page states is computed here and looked up in its HTML,
 // so the page cannot drift from what the code does.
 
 import { describe, expect, it } from 'vitest'
-import { render } from '@testing-library/react'
-import { App } from '../src/App.tsx'
+import { readFileSync } from 'node:fs'
+import { fireEvent, render, screen } from '@testing-library/react'
 import { calculate, type CalcState } from '../src/core/calculate.ts'
 import { roundResult, roundedText, unrounded, type Figures } from '../src/core/rounding.ts'
 import { RULE } from '../src/core/compare.ts'
 import { EXAMPLES, SOURCES } from '../src/samples/examples.ts'
-import { FACTS } from '../src/facts.ts'
+import { HeroDemo } from '../src/ui/HeroDemo.tsx'
 import { DEFAULT_DRAWS, DEFAULT_SEED } from '../src/ui/Workbench.tsx'
 
 function run(id: string, figures: Figures = 'auto') {
@@ -20,8 +20,8 @@ function run(id: string, figures: Figures = 'auto') {
 }
 
 describe('the numbers on the landing page', () => {
-  const { container } = render(<App />)
-  const page = container.textContent ?? ''
+  const html = new DOMParser().parseFromString(readFileSync('index.html', 'utf8'), 'text/html')
+  const page = (html.body.textContent ?? '').replace(/\s+/g, ' ')
 
   it('hand-timed pendulum: 10 ± 3 by derivatives, 11 ± 4 by simulation, 25% wider', () => {
     const { c, linear } = run('pendulum-1')
@@ -54,18 +54,35 @@ describe('the numbers on the landing page', () => {
     expect(page).toContain('100 ± 20')
   })
 
-  it('the facts strip', () => {
+  it('the published answers, the draws and the number of checks', () => {
     const worked = EXAMPLES.filter((e) => e.kind === 'worked')
-    expect(String(worked.length)).toBe(FACTS[0].big)
     expect(new Set(worked.map((e) => e.source!.url)).size).toBe(Object.keys(SOURCES).length)
-    expect(FACTS[0].text).toContain(`${Object.keys(SOURCES).length} university lab handouts`)
-    expect(DEFAULT_DRAWS.toLocaleString('en-US')).toBe(FACTS[1].big)
+    expect(page).toContain(`${worked.length} published answers from ${Object.keys(SOURCES).length} university lab handouts`)
+    expect(page).toContain(`${DEFAULT_DRAWS.toLocaleString('en-US')} simulated experiments`)
     const checks = ['width', 'shift', 'skew', 'tails'].filter((k) => k in RULE).length + 1 // plus draws with no number
-    expect(String(checks)).toBe(FACTS[2].big)
-    for (const f of FACTS) expect(page).toContain(f.text)
+    expect(checks).toBe(5)
+    expect(page).toContain('which of its five checks failed')
   })
 
-  it('labels the sample data in the hero', () => {
-    expect(page).toContain('Sample data, made up for this app')
+  it("the handout table's last column is what the calculator gives", () => {
+    const cells = [...html.querySelectorAll('.handouts tbody tr')].map((r) => r.lastElementChild!.textContent)
+    const ours = (id: string, figures: Figures = 'auto', unit = '') => roundedText(run(id, figures).c.linearRounded!, unit)
+    expect(cells).toEqual([ours('bucknell', 2), ours('ubc', 'auto', 'cm/s²'), ours('rochester-power', 1), ours('rochester-sum'), ours('rochester-product')])
+  })
+})
+
+describe('the pendulum in the hero', () => {
+  it('is labelled as sample data and opens on the disagreement', () => {
+    render(<HeroDemo />)
+    expect(screen.getByText('Sample data, made up for this app')).toBeInTheDocument()
+    expect(screen.getByText('These two disagree.')).toBeInTheDocument()
+    expect(screen.getByRole('img', { name: /By derivatives: 9\.79, from 6\.8\d? to 12\.8/ })).toBeInTheDocument()
+  })
+
+  it('agrees once the period is timed well', () => {
+    render(<HeroDemo />)
+    fireEvent.change(screen.getByRole('slider'), { target: { value: '0.02' } })
+    expect(screen.getByText('T = 1.97 ± 0.02 s')).toBeInTheDocument()
+    expect(screen.getByText('The two agree.')).toBeInTheDocument()
   })
 })

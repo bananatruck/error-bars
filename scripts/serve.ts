@@ -30,7 +30,12 @@ export function serveDist(): Promise<{ server: Server; url: string }> {
       res.writeHead(404).end()
       return
     }
-    if (!existsSync(file) || statSync(file).isDirectory()) file = join(root, 'index.html')
+    // As GitHub Pages does: a folder answers with its own index.html, and a missing file with 404.
+    if (existsSync(file) && statSync(file).isDirectory()) file = join(file, 'index.html')
+    if (!existsSync(file)) {
+      res.writeHead(404).end()
+      return
+    }
     res.writeHead(200, { 'content-type': TYPES[extname(file)] ?? 'application/octet-stream' })
     createReadStream(file).pipe(res)
   })

@@ -8,15 +8,12 @@ importers:
 
   .:
     dependencies:
-      '@fontsource/dm-sans':
-        specifier: 5.3.0
-        version: 5.3.0
-      '@fontsource/jetbrains-mono':
-        specifier: 5.3.0
-        version: 5.3.0
-      '@fontsource/space-grotesk':
-        specifier: 5.3.0
-        version: 5.3.0
+      '@fontsource-variable/albert-sans':
+        specifier: 6.0.0
+        version: 6.0.0
+      '@fontsource-variable/stix-two-text':
+        specifier: 6.0.1
+        version: 6.0.1
       react:
         specifier: 19.3.1
         version: 19.3.1
@@ -209,14 +206,11 @@ packages:
       '@noble/hashes':
         optional: true
 
-  '@fontsource/dm-sans@5.3.0':
-    resolution: {integrity: sha512-lYJtMXXO28q1z+yz+z8XKd0s4hXaa9QdkETzkyD760sidCv5heI86weYA0sx0Nc4pAMAQTUuyf4gO44cYKKS9g==}
+  '@fontsource-variable/albert-sans@6.0.0':
+    resolution: {integrity: sha512-vgSEzYoWpuS/nIAvLFtW6VkDR7fVt17Muj1ERedRkNHkuM1i0ISIR0/9ae4si3vx6Bl2o5aSWSg6Z9KY6mJIMw==}
 
-  '@fontsource/jetbrains-mono@5.3.0':
-    resolution: {integrity: sha512-fqDfB5I9f1p1TV486aUgB9t8zP84P0O1FtQR5Ol9vjwPy+S+EIGlVYm1cvj2W5shcZMTg2nZFdVMoH5wFu8a1A==}
-
-  '@fontsource/space-grotesk@5.3.0':
-    resolution: {integrity: sha512-ksnGizDPXIDuvqcTYTSrmZ+evx9sDlS8rp7+42BQ7wU+spt3twEoXfbJz672C+5CLg6VeUQwRy5RXshWb67LcQ==}
+  '@fontsource-variable/stix-two-text@6.0.1':
+    resolution: {integrity: sha512-yyBMgTdW9xRSU2XV1Lb9B+rXPLAHvO+LnC0wnqPoFoC8kmtnXs3ZmX8purH/7CB3TIMisSQLQEn7wi8Pc7khFQ==}
 
   '@humanfs/core@0.19.2':
     resolution: {integrity: sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA==}
@@ -1449,11 +1443,9 @@ snapshots:
 
   '@exodus/bytes@1.16.0': {}
 
-  '@fontsource/dm-sans@5.3.0': {}
+  '@fontsource-variable/albert-sans@6.0.0': {}
 
-  '@fontsource/jetbrains-mono@5.3.0': {}
-
-  '@fontsource/space-grotesk@5.3.0': {}
+  '@fontsource-variable/stix-two-text@6.0.1': {}
 
   '@humanfs/core@0.19.2':
     dependencies:

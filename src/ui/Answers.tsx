@@ -11,12 +11,14 @@ type Done = Extract<Calculation, { ok: true }>
 export function Answers({ calc, state, raw, compact = false }: { calc: Done; state: CalcState; raw: boolean; compact?: boolean }): ReactNode {
   const { linear, mc, verdict } = calc
   const disagree = verdict.kind === 'disagree'
+  // In the hero the answers sit straight under the page's main heading.
+  const Title = compact ? 'h2' : 'h3'
   const biggest = linear.terms.reduce((a, b) => (b.share > a.share ? b : a), linear.terms[0]!)
   return (
     <div className={`answers${disagree ? ' is-disagree' : ''}${compact ? ' is-compact' : ''}`}>
       <div className="answer">
-        <h3 className="answer-title">By derivatives</h3>
-        <p className="answer-how">Linear propagation, each term below</p>
+        <Title className="answer-title">By derivatives</Title>
+        <p className="answer-how">{compact ? 'Linear propagation' : 'Linear propagation, each term below'}</p>
         <p className="answer-value">
           {linear.ok && calc.linearRounded ? (
             <ResultLine name={calc.name} r={calc.linearRounded} value={linear.value} sigma={linear.sigma} unit={state.unit} raw={raw} />
@@ -26,7 +28,7 @@ export function Answers({ calc, state, raw, compact = false }: { calc: Done; sta
         </p>
       </div>
       <div className="answer">
-        <h3 className="answer-title">By simulation</h3>
+        <Title className="answer-title">By simulation</Title>
         <p className="answer-how">
           {mc.draws.toLocaleString('en-US')} draws, seed {mc.seed}
         </p>

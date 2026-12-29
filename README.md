@@ -7,6 +7,8 @@ The two answers sit side by side, and a stated rule says when they disagree beca
 
 Live site: https://bananatruck.github.io/error-bars/
 
+![The top of the site: a slider for how well one swing was timed, two error bars for g that do not match, and the reasons the two answers disagree](docs/landing.png)
+
 Built for [STEM For Tomorrow](https://stem-for-tomorrow.devpost.com/), track Mathematics and Physics.
 
 ## Who it is for
@@ -19,7 +21,8 @@ Error Bars does the arithmetic the handout asks for, shows it in a form that can
 ## Try it in one minute
 
 1. Open the live site.
-   The hero runs the real calculator on two sample pendulums: one timed over 20 swings, where the two answers agree, and one swing timed by hand, where they disagree.
+   The top of the page runs the real calculator on a sample pendulum timed by hand, where the two answers disagree.
+   Drag the slider towards a better-timed swing and they come to agree.
 2. Press **Open the calculator** and pick **Bucknell Appendix A: pendulum**.
    Set **Significant figures** to **Always 2**: the result is g = 9.77 ± 0.22 m/s², the answer printed in Bucknell's handout.
 3. Pick **Pendulum, one swing timed by hand**.
@@ -88,7 +91,10 @@ Property tests (fast-check) cover:
 - the simplifier never changes an expression's value, and the simplified symbolic derivative equals the dual-number derivative on random formulas;
 - the dual-number derivative matches a central finite difference.
 
-`tests/claims.test.tsx` renders the landing page and recomputes every number it states.
+`tests/claims.test.tsx` recomputes every number the page states.
+
+The maths was also compared once, on 2026-12-29, with code that shares nothing with this project: eight formulas (powers, trigonometry, exponentials, logarithms, x^y, a lens equation) against 40-digit derivatives from mpmath and 4,000,000 NumPy draws.
+Values and uncertainties matched to about 2 parts in 10^16, simulated standard deviations to within 0.1%, and the ends of the central 68% range to within 0.3% of a standard deviation.
 
 ## Run it
 
@@ -100,20 +106,25 @@ pnpm dev                                     # http://localhost:5173/error-bars/
 pnpm lint && pnpm typecheck && pnpm test && pnpm build && pnpm smoke   # the same checks as CI
 ```
 
-`pnpm smoke` drives the production build in Chromium at 1440 and 390 pixels wide (30 checks): the hero labels, the pause control, agreement and disagreement in the hero, the Bucknell answer in the calculator with automatic and two-figure rounding, the warning on the hand-timed pendulum, a formula error, unrounded numbers, visible keyboard focus, no horizontal scrolling and no page errors.
+`pnpm smoke` drives the production build in Chromium at 1440, 390 and 360 pixels wide (43 checks): the sample label and the slider in the hero, the Bucknell answer in the calculator with automatic and two-figure rounding, the warning on the hand-timed pendulum, a formula error, unrounded numbers, visible keyboard focus, no horizontal scrolling and no page errors.
+It also holds the site to its privacy page: no other host is contacted, no cookie or browser storage is left, and the calculator works with the network off once the page has loaded.
 Set `CHROMIUM_PATH` if Chromium is not found.
 
-Measured on 2026-12-02 with `pnpm build`: JavaScript 278.34 kB (86.51 kB gzip), CSS 31.83 kB (12.45 kB gzip).
-The six Latin font files the page uses total 91,408 bytes of WOFF2 (`du -cb dist/assets/*latin-[0-9]*.woff2`).
+Measured on 2026-12-29 with `pnpm build`: JavaScript 267.98 kB (83.92 kB gzip), CSS 29.23 kB (11.68 kB gzip).
+The three Latin font files the page uses total 99,008 bytes of WOFF2 (`du -cb dist/assets/*latin-wght*.woff2`).
 No maths typesetting library is shipped.
 
 ## Design
 
-The site follows the house design language for the author's hackathon entries: warm neutrals, Space Grotesk, DM Sans and JetBrains Mono, rounded panels, and one accent per site.
-This site's accent is indigo `#5b7cfa`, used with ink `#151413` on top (contrast 5.0:1); text links and the focus ring use `#3d55c9` (5.3:1 on the canvas `#efebe4`).
-Disagreement is always shown in the negative colour `#b91c1c` (5.4:1 on the canvas) and never in the accent.
-The painted hero panel is an original SVG (blurred shapes under a fixed `feTurbulence` grain); it does not move.
-The only motion is the histogram filling in when a result changes and the hero switching between its two pendulums every 7 seconds with a pause control; both are off under `prefers-reduced-motion`.
+The look comes from the lab notebook: white pages, the pale blue-green of graph paper, and two inks.
+Teal is always the derivative answer and crimson is always the simulated one, in the plot, the headings and the histogram.
+Headings and maths are set in STIX Two Text, a typeface made for scientific papers, and the rest in Albert Sans.
+The only motion is the histogram filling in when a result changes, and it is off under `prefers-reduced-motion`.
+
+## Privacy
+
+What you type stays in the page.
+The site sets no cookies, stores nothing and has no analytics; its [privacy page](https://bananatruck.github.io/error-bars/privacy/) says so.
 
 ## Limits
 
@@ -133,7 +144,7 @@ No code existed before the first commit.
 
 ## Third-party software
 
-The built site contains React and React DOM (MIT) and three self-hosted fonts under the SIL Open Font License; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+The built site contains React and React DOM (MIT) and two self-hosted typefaces under the SIL Open Font License; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 No React Bits component is used.
 
 Development tools, installed from npm and not shipped:
